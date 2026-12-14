@@ -2572,12 +2572,12 @@
         <!-- Overview for readers who don't know RoBIM. Wikipedia links (.wiki)
              mark each hard term at its first appearance on the page. -->
         <div class="overview">
-            <p class="overview-lead">I'm prototyping <span class="overview-name">HIVE Insight</span>, the vision software for a RoBIM HIVE that processes materials. Its main piece is the lift run: a robot arm takes boards of lumber off a pile one at a time, scans each one in 3D, and stacks it on a finished pile, with no one laying boards down by hand. Each scan measures how the board bends, the data for a model that will learn which spot in a wall suits each board.</p>
+            <p class="overview-lead">I built the lift run for <span class="overview-name">HIVE Insight</span>, RoBIM's vision software: a fully autonomous scanning system for lumber. You give it a lift of boards and the robot arm does the rest. It picks each board, scans it in 3D, measures how it bends, and stacks it on a finished pile. I've scanned over 100 planks with it, and those scans trained a first model that predicts where each stud should go in a wall.</p>
             <div class="demo">
                 <div class="demo-tabs" role="tablist" aria-label="Demo videos">
                     <button class="demo-tab" type="button" role="tab" id="demo-tab-lift" aria-controls="demo-lift" aria-selected="true">Lift Run</button>
                     <button class="demo-tab" type="button" role="tab" id="demo-tab-scan" aria-controls="demo-scan" aria-selected="false" tabindex="-1">Survey Scan</button>
-                    <button class="demo-tab" type="button" role="tab" id="demo-tab-pick" aria-controls="demo-pick" aria-selected="false" tabindex="-1">Pick and Place</button>
+                    <button class="demo-tab" type="button" role="tab" id="demo-tab-pick" aria-controls="demo-pick" aria-selected="false" tabindex="-1">Sort</button>
                 </div>
                 <div class="demo-panel" id="demo-lift" role="tabpanel" aria-labelledby="demo-tab-lift">
                     <a class="demo-poster" href="https://youtu.be/2DAJhZIoKj8" target="_blank" data-video="2DAJhZIoKj8" aria-label="Lift Run demo video">
@@ -2592,7 +2592,7 @@
                     </a>
                 </div>
                 <div class="demo-panel" id="demo-pick" role="tabpanel" aria-labelledby="demo-tab-pick" hidden>
-                    <a class="demo-poster" href="https://youtu.be/uozDVVu6wXg" target="_blank" data-video="uozDVVu6wXg" aria-label="Pick and Place demo video">
+                    <a class="demo-poster" href="https://youtu.be/uozDVVu6wXg" target="_blank" data-video="uozDVVu6wXg" aria-label="Sort demo video">
                         <img src="https://i.ytimg.com/vi/uozDVVu6wXg/maxresdefault.jpg" alt="" loading="lazy">
                         <span class="demo-play" aria-hidden="true"><svg viewBox="0 0 10 10" fill="currentColor"><polygon points="1,0.5 9.5,5 1,9.5"/></svg></span>
                     </a>
@@ -2605,14 +2605,14 @@
                 </div>
                 <div class="context-part">
                     <p class="whi-label">Where I started</p>
-                    <p>My work builds on an existing system that scans a board of lumber, measures it and grades its quality. I added the survey scan, which finds a board anywhere in the robot's work area and scans it where it lies, and pick and place, a prototype that picks boards up and sorts them. The lift run joins the two into one run that works through a whole pile.</p>
+                    <p>My work builds on an existing system that scans a board of lumber, measures it and grades its quality. Before the lift run, I built the two pieces it rests on: the survey scan, which finds a board anywhere in the robot's work area and scans it where it lies, and sort, which picks boards up and moves them. The lift run combines both into one system that works through a whole pile on its own.</p>
                 </div>
             </div>
             <dl class="overview-facts">
                 <div><dt>Robot</dt><dd>UR20, an industrial arm made by Universal Robots, until the new HIVE is ready</dd></div>
                 <div><dt>Camera</dt><dd>OAK <a class="wiki" href="https://en.wikipedia.org/wiki/Computer_stereo_vision" target="_blank" rel="noopener">stereo depth camera</a> on the wrist, which measures distance as well as colour</dd></div>
                 <div><dt>Gripper</dt><dd>Zimmer gripper with an attachment I designed</dd></div>
-                <div><dt>Projects</dt><dd class="overview-links"><a href="#robim-lift">Lift Run</a><a href="#robim-shape">Stud Shape</a><a href="#robim-survey">Survey Scan</a><a href="#robim-pick">Pick and Place</a><a href="#robim-gripper">Gripper Attachment</a></dd></div>
+                <div><dt>Projects</dt><dd class="overview-links"><a href="#robim-lift">Lift Run</a><a href="#robim-shape">Stud Shape</a><a href="#robim-survey">Survey Scan</a><a href="#robim-pick">Sort</a><a href="#robim-gripper">Gripper Attachment</a></dd></div>
             </dl>
         </div>
 
@@ -2651,7 +2651,7 @@
                 <div class="whi">
                     <div class="whi-block">
                         <p class="whi-label is-implied">What</p>
-                        <p class="whi-text">Before the lift run, I had to lay every board down by hand before the robot could scan it. Teaching a model needs 100 to 200 rated studs, so that couldn't last. Now I set out a lift, the shop's word for a pile of lumber, and press Start. The robot finds a board, grips it, lays it down and scans it, stacks it on a finished lift, and goes back for the next until the lift is empty. I watch and can pause or stop it at any time.</p>
+                        <p class="whi-text">The lift run is the finished system, built from the survey scan and sort below. You set out a lift, the shop's word for a pile of lumber, and press Start. The robot works through the whole pile on its own: it finds a board, grips it, lays it down and scans it, stacks it on a finished lift, and goes back for the next until the lift is empty. Before it, every board had to be laid down by hand to be scanned, and a model that learns how a framer sorts studs needs hundreds of them.</p>
                     </div>
                     <div class="whi-block">
                         <p class="whi-label is-implied">How</p>
@@ -2736,7 +2736,7 @@
                     </div>
                     <div class="whi-block">
                         <p class="whi-label">Impact</p>
-                        <p class="whi-text">In its best run so far, the robot picked, scanned and stacked 9 boards in a row, at just under 2 minutes a board, and cleared the lift. Over two days it scanned about 50 new studs that I would otherwise have laid down by hand. Two minutes is still slow, and about half of it is the scan.</p>
+                        <p class="whi-text">I've scanned over 100 planks with the lift run, about 50 of them in its first two days. In one run it picked, scanned and stacked 9 boards in a row, at just under 2 minutes a board, and cleared the lift. Those scans, paired with a framer's ratings, trained a first model that predicts where each stud should go in a wall.</p>
                     </div>
                 </div>
             </div><!-- /project -->
@@ -2750,7 +2750,7 @@
                 <div class="whi">
                     <div class="whi-block">
                         <p class="whi-label is-implied">What</p>
-                        <p class="whi-text">A board's shape decides where it can go in a wall. A straight <a class="wiki" href="https://en.wikipedia.org/wiki/Wall_stud" target="_blank" rel="noopener">stud</a> with little <a class="wiki" href="https://en.wikipedia.org/wiki/Wood_warping" target="_blank" rel="noopener">warp</a> suits a wall frame's <a class="wiki" href="https://en.wikipedia.org/wiki/Wall_plate" target="_blank" rel="noopener">base plate</a>, for example, while a badly warped one is better cut into short <a class="wiki" href="https://en.wikipedia.org/wiki/Blocking_(construction)" target="_blank" rel="noopener">blocking</a>. The goal is for the robot to sort boards this way and send each one to the robotic cells that build the walls. A raw scan is close to a million points, though, and a model handed that would need far more scans than I can collect just to learn what a bend is. So each scan is turned into the four shapes a framer looks for. Scanned studs are rated by the shop's framer for each place they could go in a wall, and those ratings, paired with these measurements, are what the model will learn from.</p>
+                        <p class="whi-text">A board's shape decides where it can go in a wall. A straight <a class="wiki" href="https://en.wikipedia.org/wiki/Wall_stud" target="_blank" rel="noopener">stud</a> with little <a class="wiki" href="https://en.wikipedia.org/wiki/Wood_warping" target="_blank" rel="noopener">warp</a> suits a wall frame's <a class="wiki" href="https://en.wikipedia.org/wiki/Wall_plate" target="_blank" rel="noopener">base plate</a>, for example, while a badly warped one is better cut into short <a class="wiki" href="https://en.wikipedia.org/wiki/Blocking_(construction)" target="_blank" rel="noopener">blocking</a>. The goal is for the robot to sort boards this way and send each one to the robotic cells that build the walls. A raw scan is close to a million points, though, and a model handed that would need far more scans than I can collect just to learn what a bend is. So each scan is turned into the four shapes a framer looks for. The shop's framer rates each scanned stud for each place it could go in a wall, and those ratings, paired with these measurements, trained a first model that predicts where each stud fits.</p>
                     </div>
                     <div class="whi-block">
                         <p class="whi-label is-implied">How</p>
@@ -2876,7 +2876,7 @@
                 <div class="whi">
                     <div class="whi-block">
                         <p class="whi-label is-implied">What</p>
-                        <p class="whi-text">The survey scan takes a board lying anywhere in the work area and produces a 3D scan of it. The operator only has to pick which board. From the scan, the system measures the board's size and shape. The lift run uses the same sweep to scan every board it picks up.</p>
+                        <p class="whi-text">The survey scan is the first piece I built before the lift run. It takes a board lying anywhere in the work area and produces a 3D scan of it; the operator only has to pick which board. From the scan, the system measures the board's size and shape. Finding boards from above and sweeping the camera along them became the lift run's find and scan steps.</p>
                     </div>
                     <div class="whi-block">
                         <p class="whi-label is-implied">How</p>
@@ -3011,7 +3011,7 @@
 
             <!-- PICK AND PLACE -->
             <div class="project" id="robim-pick">
-                <h2 class="project-title">Pick and Place</h2>
+                <h2 class="project-title">Sort</h2>
                 <div class="stack">
                     <span class="tag">C++</span>
                     <span class="tag">ROS 2</span>
@@ -3031,12 +3031,12 @@
                 <div class="whi">
                     <div class="whi-block">
                         <p class="whi-label is-implied">What</p>
-                        <p class="whi-text">Pick and place builds on the same survey to sort boards. I built it as a prototype to prove the arm could find, grip and move boards on its own. The operator ticks several boards in the survey view, and the robot picks them up one at a time and lays them in a row on the floor, shortest first. It led to the lift run, which picks boards from a pile, scans them and stacks them, so collecting scan data no longer needs someone to lay each board down.</p>
+                        <p class="whi-text">Sort is the second piece I built before the lift run. It uses the survey to find boards, and it proved the arm could grip and move them on its own. The operator ticks several boards in the survey view, and the robot picks them up one at a time and lays them in a row on the floor, shortest first. Its close look before each grip, its grip planning and its collision-checked carry became the lift run's pick and stack steps.</p>
                     </div>
                     <div class="whi-block">
                         <p class="whi-label is-implied">How</p>
                         <div class="stepper">
-                            <div class="stepper-tabs" role="tablist" aria-label="Pick and Place steps">
+                            <div class="stepper-tabs" role="tablist" aria-label="Sort steps">
                                 <button class="stepper-tab" type="button" role="tab" id="robim-pick-tab-1" aria-controls="robim-pick-step-1" aria-selected="true" title="Measure every board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="12.5" width="18" height="5" rx="0.8"/><path d="M3 5.5v4M21 5.5v4M3.5 7.5h17M5.5 5.8 3.6 7.5l1.9 1.7M18.5 5.8l1.9 1.7-1.9 1.7"/></svg><span>1</span></button>
                                 <button class="stepper-tab" type="button" role="tab" id="robim-pick-tab-2" aria-controls="robim-pick-step-2" aria-selected="false" tabindex="-1" title="Plan the layout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="2" stroke-dasharray="2 2.2"/><rect x="6" y="11" width="2.8" height="6.5" rx=".6"/><rect x="10.6" y="9" width="2.8" height="8.5" rx=".6"/><rect x="15.2" y="7" width="2.8" height="10.5" rx=".6"/></svg><span>2</span></button>
                                 <button class="stepper-tab" type="button" role="tab" id="robim-pick-tab-3" aria-controls="robim-pick-step-3" aria-selected="false" tabindex="-1" title="Plan the grip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="9.5" width="19" height="5" rx=".8"/><circle cx="12" cy="12" r="3.2"/><path d="M12 4.5v3.3M12 16.2v3.3"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/></svg><span>3</span></button>
