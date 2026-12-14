@@ -809,6 +809,12 @@
         .stepper-panel li + li { margin-top: 0.3rem; }
         .stepper-panel > .step-diagram { max-width: 520px; margin: 0 auto 1.2rem; }
 
+        /* deck pictures and photos in place of a step's diagram */
+        .stepper-panel > .step-figs { max-width: 520px; margin: 0 auto 1.2rem; display: grid; gap: 6px; }
+        .step-figs.cols-1 { grid-template-columns: 1fr; }
+        .step-figs.cols-2 { grid-template-columns: 1fr 1fr; }
+        .img-slot.on-white { background: #fff; }
+
         /* a looping clip in place of a step's diagram, or under a project's buttons */
         .stepper-panel > .step-clip { max-width: 520px; margin: 0 auto 1.2rem; }
         .project > .step-clip { max-width: 520px; margin: 0 0 1.2rem; }
@@ -2566,13 +2572,20 @@
         <!-- Overview for readers who don't know RoBIM. Wikipedia links (.wiki)
              mark each hard term at its first appearance on the page. -->
         <div class="overview">
-            <p class="overview-lead">I'm prototyping <span class="overview-name">HIVE Insight</span>, the vision software for a RoBIM HIVE that processes materials. With it, a robot arm finds boards of lumber anywhere in its work area and scans them in 3D. I also prototyped sorting boards by length, and I'm now building on that so the arm picks boards from a pile, scans them and stacks them on its own.</p>
+            <p class="overview-lead">I'm prototyping <span class="overview-name">HIVE Insight</span>, the vision software for a RoBIM HIVE that processes materials. Its main piece is the lift run: a robot arm takes boards of lumber off a pile one at a time, scans each one in 3D, and stacks it on a finished pile, with no one laying boards down by hand. Each scan measures how the board bends, the data for a model that will learn which spot in a wall suits each board.</p>
             <div class="demo">
                 <div class="demo-tabs" role="tablist" aria-label="Demo videos">
-                    <button class="demo-tab" type="button" role="tab" id="demo-tab-scan" aria-controls="demo-scan" aria-selected="true">Survey Scan</button>
+                    <button class="demo-tab" type="button" role="tab" id="demo-tab-lift" aria-controls="demo-lift" aria-selected="true">Lift Run</button>
+                    <button class="demo-tab" type="button" role="tab" id="demo-tab-scan" aria-controls="demo-scan" aria-selected="false" tabindex="-1">Survey Scan</button>
                     <button class="demo-tab" type="button" role="tab" id="demo-tab-pick" aria-controls="demo-pick" aria-selected="false" tabindex="-1">Pick and Place</button>
                 </div>
-                <div class="demo-panel" id="demo-scan" role="tabpanel" aria-labelledby="demo-tab-scan">
+                <div class="demo-panel" id="demo-lift" role="tabpanel" aria-labelledby="demo-tab-lift">
+                    <a class="demo-poster" href="https://youtu.be/2DAJhZIoKj8" target="_blank" data-video="2DAJhZIoKj8" aria-label="Lift Run demo video">
+                        <img src="Images/RoBIM Lift Run Video Poster.jpg" alt="" loading="lazy">
+                        <span class="demo-play" aria-hidden="true"><svg viewBox="0 0 10 10" fill="currentColor"><polygon points="1,0.5 9.5,5 1,9.5"/></svg></span>
+                    </a>
+                </div>
+                <div class="demo-panel" id="demo-scan" role="tabpanel" aria-labelledby="demo-tab-scan" hidden>
                     <a class="demo-poster" href="https://youtu.be/F_VfVuz9AY4" target="_blank" data-video="F_VfVuz9AY4" aria-label="Survey Scan demo video">
                         <img src="https://i.ytimg.com/vi/F_VfVuz9AY4/maxresdefault.jpg" alt="" loading="lazy">
                         <span class="demo-play" aria-hidden="true"><svg viewBox="0 0 10 10" fill="currentColor"><polygon points="1,0.5 9.5,5 1,9.5"/></svg></span>
@@ -2592,18 +2605,252 @@
                 </div>
                 <div class="context-part">
                     <p class="whi-label">Where I started</p>
-                    <p>My work builds on an existing system that scans a board of lumber, measures it and grades its quality. I added the survey scan, which finds a board anywhere in the robot's work area and scans it where it lies, and pick and place, a prototype that picks boards up and sorts them.</p>
+                    <p>My work builds on an existing system that scans a board of lumber, measures it and grades its quality. I added the survey scan, which finds a board anywhere in the robot's work area and scans it where it lies, and pick and place, a prototype that picks boards up and sorts them. The lift run joins the two into one run that works through a whole pile.</p>
                 </div>
             </div>
             <dl class="overview-facts">
                 <div><dt>Robot</dt><dd>UR20, an industrial arm made by Universal Robots, until the new HIVE is ready</dd></div>
                 <div><dt>Camera</dt><dd>OAK <a class="wiki" href="https://en.wikipedia.org/wiki/Computer_stereo_vision" target="_blank" rel="noopener">stereo depth camera</a> on the wrist, which measures distance as well as colour</dd></div>
                 <div><dt>Gripper</dt><dd>Zimmer gripper with an attachment I designed</dd></div>
-                <div><dt>Projects</dt><dd class="overview-links"><a href="#robim-survey">Survey Scan</a><a href="#robim-pick">Pick and Place</a><a href="#robim-gripper">Gripper Attachment</a></dd></div>
+                <div><dt>Projects</dt><dd class="overview-links"><a href="#robim-lift">Lift Run</a><a href="#robim-shape">Stud Shape</a><a href="#robim-survey">Survey Scan</a><a href="#robim-pick">Pick and Place</a><a href="#robim-gripper">Gripper Attachment</a></dd></div>
             </dl>
         </div>
 
         <div class="group">
+            <!-- LIFT RUN -->
+            <div class="project" id="robim-lift">
+                <h2 class="project-title">Lift Run</h2>
+                <div class="stack">
+                    <span class="tag">Python</span>
+                    <span class="tag">C++</span>
+                    <span class="tag">ROS 2</span>
+                    <span class="tag">MoveIt</span>
+                    <span class="tag">YOLO26</span>
+                    <span class="tag">Point Clouds</span>
+                </div>
+                <div class="btn-row">
+                    <a href="https://youtu.be/2DAJhZIoKj8" class="video-btn" target="_blank">
+                        <svg viewBox="0 0 10 10" fill="currentColor"><polygon points="1,0.5 9.5,5 1,9.5"/></svg>
+                        Watch Demo
+                    </a>
+                </div>
+                <div class="img-grid cols-2">
+                    <div>
+                        <div class="img-slot" style="aspect-ratio: 4/3;">
+                            <img src="Images/RoBIM Lift Run Finished Stack.jpg" alt="Studs stacked on the finished lift by the robot" style="height: 100%; object-fit: contain;">
+                        </div>
+                        <p class="img-caption">Stacked by the robot</p>
+                    </div>
+                    <div>
+                        <div class="img-slot" style="aspect-ratio: 4/3;">
+                            <img src="Images/RoBIM Lift Run Bowed Stack.jpg" alt="A stack of studs with gaps between them where the boards bend" style="height: 100%; object-fit: cover;">
+                        </div>
+                        <p class="img-caption">Real studs don't stack flat</p>
+                    </div>
+                </div>
+                <div class="whi">
+                    <div class="whi-block">
+                        <p class="whi-label is-implied">What</p>
+                        <p class="whi-text">Before the lift run, I had to lay every board down by hand before the robot could scan it. Teaching a model needs 100 to 200 rated studs, so that couldn't last. Now I set out a lift, the shop's word for a pile of lumber, and press Start. The robot finds a board, grips it, lays it down and scans it, stacks it on a finished lift, and goes back for the next until the lift is empty. I watch and can pause or stop it at any time.</p>
+                    </div>
+                    <div class="whi-block">
+                        <p class="whi-label is-implied">How</p>
+                        <div class="stepper">
+                            <div class="stepper-tabs" role="tablist" aria-label="Lift Run steps">
+                                <button class="stepper-tab" type="button" role="tab" id="robim-lift-tab-1" aria-controls="robim-lift-step-1" aria-selected="true" title="Find the next board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="1.5"/><path d="M6 14l9-5M8 16.5l9-5"/><circle cx="12" cy="11.5" r="1" fill="currentColor" stroke="none"/></svg><span>1</span></button>
+                                <button class="stepper-tab" type="button" role="tab" id="robim-lift-tab-2" aria-controls="robim-lift-step-2" aria-selected="false" tabindex="-1" title="Pick it up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v5"/><path d="M8 8h8v3l-2 3h-4l-2-3z"/><rect x="3" y="17" width="18" height="3" rx=".6"/></svg><span>2</span></button>
+                                <button class="stepper-tab" type="button" role="tab" id="robim-lift-tab-3" aria-controls="robim-lift-step-3" aria-selected="false" tabindex="-1" title="Lay it down and scan it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="15" width="18" height="4" rx=".8"/><rect x="8" y="5" width="6" height="4" rx=".8"/><path d="M11 9v2.5M4 12h16" stroke-dasharray="2 2"/></svg><span>3</span></button>
+                                <button class="stepper-tab" type="button" role="tab" id="robim-lift-tab-4" aria-controls="robim-lift-step-4" aria-selected="false" tabindex="-1" title="Stack it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="16" width="16" height="3" rx=".6"/><rect x="4" y="11.5" width="16" height="3" rx=".6"/><path d="M12 3v5M10.2 6.2 12 8l1.8-1.8"/></svg><span>4</span></button>
+                                <button class="stepper-tab" type="button" role="tab" id="robim-lift-tab-5" aria-controls="robim-lift-step-5" aria-selected="false" tabindex="-1" title="Number it and finish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="6" rx=".8"/><path d="M8 11v2M11 11h2v1h-2v1h2M16 11v2"/></svg><span>5</span></button>
+                            </div>
+                            <div class="stepper-panel" id="robim-lift-step-1" role="tabpanel" aria-labelledby="robim-lift-tab-1" tabindex="0">
+                                <div class="step-figs cols-1">
+                                    <div>
+                                        <div class="img-slot"><img src="Images/RoBIM Lift Run Robot View.jpg" alt="The robot's camera view of the infeed lift, with each board outlined and numbered" loading="lazy"></div>
+                                        <p class="img-caption">The robot's view of the lift. Board 1 is next.</p>
+                                    </div>
+                                </div>
+                                <p class="step-eyebrow">Step 1 of 5</p>
+                                <h3 class="step-title">Find the next board</h3>
+                                <p class="step-lead">The camera looks down at the lift, outlines every board, and numbers them in the order the robot will take them.</p>
+                                <p>Before the first board, the run checks the robot, the camera and that the gripper is open. The outlines come from a <a class="wiki" href="https://en.wikipedia.org/wiki/Image_segmentation" target="_blank" rel="noopener">segmentation model</a>, which marks every pixel that belongs to a board. I labelled photos from the robot's own camera looking down at lifts and trained it on them, since a pile of boards looks different from a single board on the floor.</p>
+                            </div>
+                            <div class="stepper-panel" id="robim-lift-step-2" role="tabpanel" aria-labelledby="robim-lift-tab-2" tabindex="0" hidden>
+                                <div class="step-figs cols-1">
+                                    <div>
+                                        <div class="img-slot"><img src="Images/RoBIM Lift Run Pick.jpg" alt="The robot arm lifting a board off the lift" loading="lazy"></div>
+                                        <p class="img-caption">10× speed</p>
+                                    </div>
+                                </div>
+                                <p class="step-eyebrow">Step 2 of 5</p>
+                                <h3 class="step-title">Pick it up</h3>
+                                <p class="step-lead">The arm moves above the chosen board for a close look before it grips.</p>
+                                <p>The close look checks the board's height and that there's room on both sides for the gripper's fingers. If a check fails, the run stops and asks me instead of guessing. The gripper has two jaws, so for now the boards on the lift are spaced apart by hand to leave room for them.</p>
+                            </div>
+                            <div class="stepper-panel" id="robim-lift-step-3" role="tabpanel" aria-labelledby="robim-lift-tab-3" tabindex="0" hidden>
+                                <div class="step-figs cols-1">
+                                    <div>
+                                        <div class="img-slot"><img src="Images/RoBIM Lift Run Scan.jpg" alt="The robot arm sweeping its camera along a board laid on the floor" loading="lazy"></div>
+                                        <p class="img-caption">10× speed</p>
+                                    </div>
+                                </div>
+                                <p class="step-eyebrow">Step 3 of 5</p>
+                                <h3 class="step-title">Lay it down and scan it</h3>
+                                <p class="step-lead">The robot lays the board down on its own at a scanning spot, then sweeps the camera over its top and along one side.</p>
+                                <p>It's the same sweep as the survey scan, and it turns the board into a 3D <a class="wiki" href="https://en.wikipedia.org/wiki/Point_cloud" target="_blank" rel="noopener">point cloud</a>. A check makes sure no wood was missed before the run moves on. The robot then grips the board again, using what the scan measured.</p>
+                            </div>
+                            <div class="stepper-panel" id="robim-lift-step-4" role="tabpanel" aria-labelledby="robim-lift-tab-4" tabindex="0" hidden>
+                                <div class="step-figs cols-1">
+                                    <div>
+                                        <div class="img-slot on-white"><img src="Images/RoBIM Lift Run Drop Before.jpg" alt="Drawing: a flat board lowered onto a bowed board touches its raised ends first" loading="lazy"></div>
+                                        <p class="img-caption">Before: the ends touch first</p>
+                                    </div>
+                                    <div>
+                                        <div class="img-slot on-white"><img src="Images/RoBIM Lift Run Drop After.jpg" alt="Drawing: the drop height includes the bend, so the new board clears both ends" loading="lazy"></div>
+                                        <p class="img-caption">After: clear at both ends</p>
+                                    </div>
+                                </div>
+                                <p class="step-eyebrow">Step 4 of 5</p>
+                                <h3 class="step-title">Stack it</h3>
+                                <p class="step-lead">The robot stacks the board on the finished lift, and uses the scans to decide how high to let go.</p>
+                                <p>Real studs bend, so they don't sit flat on each other. In one early run the robot stopped itself while placing a board. It had measured the pile's height at the middle, but the board underneath was bowed, so its ends sat higher and the new board touched them before it let go. A bigger gap for every board wasn't the answer, since the flat ones would then be dropped.</p>
+                                <p>By the time a board is stacked, the robot has already scanned it and the board under it. So the drop height now adds how much both of them bend: a lot for a bowed board, almost nothing for a flat one. It stacked 36 boards over the next two days without that stop.</p>
+                            </div>
+                            <div class="stepper-panel" id="robim-lift-step-5" role="tabpanel" aria-labelledby="robim-lift-tab-5" tabindex="0" hidden>
+                                <div class="step-figs cols-1">
+                                    <div>
+                                        <div class="img-slot"><img src="Images/RoBIM Lift Run Numbered Studs.jpg" alt="Scanned studs with a number written on each one" loading="lazy"></div>
+                                        <p class="img-caption">Scanned and numbered</p>
+                                    </div>
+                                </div>
+                                <p class="step-eyebrow">Step 5 of 5</p>
+                                <h3 class="step-title">Number it and finish</h3>
+                                <p class="step-lead">Each board has a number written on it, and the camera reads it so the scan is saved under that number.</p>
+                                <p>The reading uses <a class="wiki" href="https://en.wikipedia.org/wiki/Optical_character_recognition" target="_blank" rel="noopener">text recognition</a>. The number is what ties a scan to the rating the board gets later. When the lift is empty, the arm parks and the app shows a summary of the run.</p>
+                            </div>
+                            <div class="stepper-nav">
+                                <button class="stepper-prev" type="button" disabled><span aria-hidden="true">←</span> Previous</button>
+                                <button class="stepper-next" type="button">Next <span aria-hidden="true">→</span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="whi-block">
+                        <p class="whi-label">Impact</p>
+                        <p class="whi-text">In its best run so far, the robot picked, scanned and stacked 9 boards in a row, at just under 2 minutes a board, and cleared the lift. Over two days it scanned about 50 new studs that I would otherwise have laid down by hand. Two minutes is still slow, and about half of it is the scan.</p>
+                    </div>
+                </div>
+            </div><!-- /project -->
+            <!-- STUD SHAPE -->
+            <div class="project" id="robim-shape">
+                <h2 class="project-title">Stud Shape</h2>
+                <div class="stack">
+                    <span class="tag">Python</span>
+                    <span class="tag">Point Clouds</span>
+                </div>
+                <div class="whi">
+                    <div class="whi-block">
+                        <p class="whi-label is-implied">What</p>
+                        <p class="whi-text">A board's shape decides where it can go in a wall. A straight <a class="wiki" href="https://en.wikipedia.org/wiki/Wall_stud" target="_blank" rel="noopener">stud</a> with little <a class="wiki" href="https://en.wikipedia.org/wiki/Wood_warping" target="_blank" rel="noopener">warp</a> suits a wall frame's <a class="wiki" href="https://en.wikipedia.org/wiki/Wall_plate" target="_blank" rel="noopener">base plate</a>, for example, while a badly warped one is better cut into short <a class="wiki" href="https://en.wikipedia.org/wiki/Blocking_(construction)" target="_blank" rel="noopener">blocking</a>. The goal is for the robot to sort boards this way and send each one to the robotic cells that build the walls. A raw scan is close to a million points, though, and a model handed that would need far more scans than I can collect just to learn what a bend is. So each scan is turned into the four shapes a framer looks for. Scanned studs are rated by the shop's framer for each place they could go in a wall, and those ratings, paired with these measurements, are what the model will learn from.</p>
+                    </div>
+                    <div class="whi-block">
+                        <p class="whi-label is-implied">How</p>
+                        <div class="stepper">
+                            <div class="stepper-tabs" role="tablist" aria-label="Stud Shape steps">
+                                <button class="stepper-tab" type="button" role="tab" id="robim-shape-tab-1" aria-controls="robim-shape-step-1" aria-selected="true" title="Name the four shapes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15c5-6 13-6 18 0"/><path d="M3 18c5-6 13-6 18 0"/></svg><span>1</span></button>
+                                <button class="stepper-tab" type="button" role="tab" id="robim-shape-tab-2" aria-controls="robim-shape-step-2" aria-selected="false" tabindex="-1" title="Cut the scan into slices"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="6" rx=".8"/><path d="M7 9v6M11 9v6M15 9v6M19 9v6"/></svg><span>2</span></button>
+                                <button class="stepper-tab" type="button" role="tab" id="robim-shape-tab-3" aria-controls="robim-shape-step-3" aria-selected="false" tabindex="-1" title="Measure each slice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18" stroke-dasharray="2 2"/><path d="M4 8c4 7 12 7 16 0"/><path d="M12 7.5v5M10.6 9 12 7.5 13.4 9M10.6 11 12 12.5 13.4 11"/></svg><span>3</span></button>
+                                <button class="stepper-tab" type="button" role="tab" id="robim-shape-tab-4" aria-controls="robim-shape-step-4" aria-selected="false" tabindex="-1" title="Show where it bends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M6 13c3 3 9 3 12 0"/><path d="M12 15.2v-4"/></svg><span>4</span></button>
+                            </div>
+                            <div class="stepper-panel" id="robim-shape-step-1" role="tabpanel" aria-labelledby="robim-shape-tab-1" tabindex="0">
+                                <div class="step-figs cols-2">
+                                    <div>
+                                        <div class="img-slot on-white"><img src="Images/RoBIM Shape Bow.jpg" alt="Drawing of a bowed stud" loading="lazy"></div>
+                                        <p class="img-caption">Bow: bends along its wide face</p>
+                                    </div>
+                                    <div>
+                                        <div class="img-slot on-white"><img src="Images/RoBIM Shape Crook.jpg" alt="Drawing of a crooked stud" loading="lazy"></div>
+                                        <p class="img-caption">Crook: bends along its narrow edge</p>
+                                    </div>
+                                    <div>
+                                        <div class="img-slot on-white"><img src="Images/RoBIM Shape Twist.jpg" alt="Drawing of a twisted stud" loading="lazy"></div>
+                                        <p class="img-caption">Twist: turned like a propeller</p>
+                                    </div>
+                                    <div>
+                                        <div class="img-slot on-white"><img src="Images/RoBIM Shape Wane.jpg" alt="Drawing of a stud with wane on one corner" loading="lazy"></div>
+                                        <p class="img-caption">Wane: wood missing on a corner</p>
+                                    </div>
+                                </div>
+                                <p class="step-eyebrow">Step 1 of 4</p>
+                                <h3 class="step-title">Name the four shapes</h3>
+                                <p class="step-lead">Four things decide where a stud can go: bow, crook, twist and wane.</p>
+                                <p>Bow and crook are bends, along the wide face and along the narrow edge. Twist is a stud turned like a propeller from one end to the other. Wane is wood missing from a corner, where the outside of the tree was.</p>
+                            </div>
+                            <div class="stepper-panel" id="robim-shape-step-2" role="tabpanel" aria-labelledby="robim-shape-tab-2" tabindex="0" hidden>
+                                <div class="step-figs cols-1">
+                                    <div>
+                                        <div class="img-slot on-white"><img src="Images/RoBIM Shape Scan Points.jpg" alt="A real stud scan seen from the side, made of 3D points" loading="lazy"></div>
+                                        <p class="img-caption">The scan: each dot is a point in 3D</p>
+                                    </div>
+                                    <div>
+                                        <div class="img-slot on-white"><img src="Images/RoBIM Shape Slices.jpg" alt="The same scan cut into 48 slices" loading="lazy"></div>
+                                        <p class="img-caption">Cut into 48 slices</p>
+                                    </div>
+                                </div>
+                                <p class="step-eyebrow">Step 2 of 4</p>
+                                <h3 class="step-title">Cut the scan into slices</h3>
+                                <p class="step-lead">The scan of the top and one side is cut into 48 slices along the stud, each about 5 cm long.</p>
+                                <p>One slice holds thousands of points. Taking the middle value in each slice means a single bad point doesn't matter, and 48 numbers are much easier to work with than a million points.</p>
+                            </div>
+                            <div class="stepper-panel" id="robim-shape-step-3" role="tabpanel" aria-labelledby="robim-shape-tab-3" tabindex="0" hidden>
+                                <div class="step-figs cols-2">
+                                    <div>
+                                        <div class="img-slot on-white"><img src="Images/RoBIM Shape Measure Bow.jpg" alt="A string line along the wide face, with the biggest gap marked" loading="lazy"></div>
+                                        <p class="img-caption">Bow: string along the wide face</p>
+                                    </div>
+                                    <div>
+                                        <div class="img-slot on-white"><img src="Images/RoBIM Shape Measure Crook.jpg" alt="A string line along the narrow edge, with the biggest gap marked" loading="lazy"></div>
+                                        <p class="img-caption">Crook: string along the narrow edge</p>
+                                    </div>
+                                    <div>
+                                        <div class="img-slot on-white"><img src="Images/RoBIM Shape Measure Twist.jpg" alt="Two slices seen from the end, tilted against each other" loading="lazy"></div>
+                                        <p class="img-caption">Twist: tilt of each slice</p>
+                                    </div>
+                                    <div>
+                                        <div class="img-slot on-white"><img src="Images/RoBIM Shape Measure Wane.jpg" alt="A line along the flat face, with the drop at the corner marked" loading="lazy"></div>
+                                        <p class="img-caption">Wane: how far the corner drops</p>
+                                    </div>
+                                </div>
+                                <p class="step-eyebrow">Step 3 of 4</p>
+                                <h3 class="step-title">Measure each slice</h3>
+                                <p class="step-lead">Each measurement is a string, an angle or a straight edge, done 48 times.</p>
+                                <ul>
+                                    <li><b>Bow:</b> pull a string from end to end along the wide face, and find the biggest gap.</li>
+                                    <li><b>Crook:</b> the same string, along the narrow edge.</li>
+                                    <li><b>Twist:</b> find how far each slice is tilted, seen from the end, and take the biggest difference between any two.</li>
+                                    <li><b>Wane:</b> lay a line along the flat part of the face, and see how far the corner drops below it.</li>
+                                </ul>
+                                <p>Before taking the biggest gap or angle, each slice is smoothed with its neighbours, so a knot or one noisy slice doesn't count as a bend.</p>
+                            </div>
+                            <div class="stepper-panel" id="robim-shape-step-4" role="tabpanel" aria-labelledby="robim-shape-tab-4" tabindex="0" hidden>
+                                <div class="step-figs cols-1">
+                                    <div>
+                                        <div class="img-slot on-white"><img src="Images/RoBIM Shape App Cards.jpg" alt="App cards for one stud, showing bow, crook, twist and wane along its length" loading="lazy"></div>
+                                        <p class="img-caption">The app's cards for one stud</p>
+                                    </div>
+                                </div>
+                                <p class="step-eyebrow">Step 4 of 4</p>
+                                <h3 class="step-title">Show where it bends</h3>
+                                <p class="step-lead">All 48 values are saved, so the app shows how much a stud bends and where.</p>
+                                <p>Earlier, each measurement was kept as one number for the whole stud. Two studs can have the same bow but bend in different places, which could matter for where they go in a wall. Each card gives the main number, a picture along the stud, and where on the stud it's worst.</p>
+                            </div>
+                            <div class="stepper-nav">
+                                <button class="stepper-prev" type="button" disabled><span aria-hidden="true">←</span> Previous</button>
+                                <button class="stepper-next" type="button">Next <span aria-hidden="true">→</span></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div><!-- /project -->
             <!-- SURVEY SCAN -->
             <div class="project" id="robim-survey">
                 <h2 class="project-title">Survey Scan</h2>
@@ -2629,7 +2876,7 @@
                 <div class="whi">
                     <div class="whi-block">
                         <p class="whi-label is-implied">What</p>
-                        <p class="whi-text">The survey scan takes a board lying anywhere in the work area and produces a 3D scan of it. The operator only has to pick which board. From the scan, the system measures the board's size and how <a class="wiki" href="https://en.wikipedia.org/wiki/Wood_warping" target="_blank" rel="noopener">warped</a> it is. Down the line, the goal is for the robot to scan boards on its own, sort them by quality, and decide which spot in a wall suits each board best. A straight board with little warp suits a wall frame's <a class="wiki" href="https://en.wikipedia.org/wiki/Wall_plate" target="_blank" rel="noopener">base plate</a>, for example, while a heavily warped one is better cut into short <a class="wiki" href="https://en.wikipedia.org/wiki/Blocking_(construction)" target="_blank" rel="noopener">blocking</a> pieces between <a class="wiki" href="https://en.wikipedia.org/wiki/Wall_stud" target="_blank" rel="noopener">studs</a>. The sorted boards could then go to the other robotic cells that build the walls, so each one works with lumber that suits its job. I'm collecting the data for this now: each scanned board is linked to a framer's rating of its quality and to where it ended up in a built wall.</p>
+                        <p class="whi-text">The survey scan takes a board lying anywhere in the work area and produces a 3D scan of it. The operator only has to pick which board. From the scan, the system measures the board's size and shape. The lift run uses the same sweep to scan every board it picks up.</p>
                     </div>
                     <div class="whi-block">
                         <p class="whi-label is-implied">How</p>
@@ -2650,7 +2897,7 @@
                                 <p class="step-eyebrow">Step 1 of 9</p>
                                 <h3 class="step-title">Recognise the boards</h3>
                                 <p class="step-lead">The survey starts by finding boards in a camera image with a segmentation model I trained.</p>
-                                <p>A <a class="wiki" href="https://en.wikipedia.org/wiki/Image_segmentation" target="_blank" rel="noopener">segmentation model</a> outlines every pixel of a board, where a detection model would only draw a box around it. Those exact pixels matter, because they're used to pull the board's depth out of the <a class="wiki" href="https://en.wikipedia.org/wiki/Depth_map" target="_blank" rel="noopener">depth image</a>.</p>
+                                <p>A segmentation model outlines every pixel of a board, where a detection model would only draw a box around it. Those exact pixels matter, because they're used to pull the board's depth out of the <a class="wiki" href="https://en.wikipedia.org/wiki/Depth_map" target="_blank" rel="noopener">depth image</a>.</p>
                                 <p>The training images came from the robot's own camera. I added a capture mode that moves it through survey-like <a class="wiki" href="https://en.wikipedia.org/wiki/Pose_(computer_vision)" target="_blank" rel="noopener">poses</a> at different tilts and saves each frame. I labelled each board's top face as a polygon in <a class="wiki" href="https://en.wikipedia.org/wiki/Roboflow" target="_blank" rel="noopener">Roboflow</a>, exported the set in <a class="wiki" href="https://en.wikipedia.org/wiki/You_Only_Look_Once" target="_blank" rel="noopener">YOLO</a> format, and <a class="wiki" href="https://en.wikipedia.org/wiki/Fine-tuning_(deep_learning)" target="_blank" rel="noopener">fine-tuned</a> a COCO-pretrained YOLO26n-seg model on it. I also trained YOLOv8n-seg on the same data to compare, and kept YOLO26n.</p>
                                 <p>Frames taken back to back are nearly identical, so the train/validation split keeps those near-duplicates on the same side. Otherwise the validation score would make the model look better than it is.</p>
                             </div>
@@ -2750,7 +2997,7 @@
                                 <p class="step-eyebrow">Step 9 of 9</p>
                                 <h3 class="step-title">Build the point clouds</h3>
                                 <p class="step-lead">The arm keeps moving while frames come in, so each frame is paired with the arm's pose at the moment it was captured.</p>
-                                <p>The camera's timestamp is converted to the computer's clock, and the tool pose is <a class="wiki" href="https://en.wikipedia.org/wiki/Linear_interpolation" target="_blank" rel="noopener">interpolated</a> between the robot's samples at that instant. Each frame's masked depth is then back-projected, transformed into the robot frame, and merged into <a class="wiki" href="https://en.wikipedia.org/wiki/Point_cloud" target="_blank" rel="noopener">point clouds</a> of the top and sides.</p>
+                                <p>The camera's timestamp is converted to the computer's clock, and the tool pose is <a class="wiki" href="https://en.wikipedia.org/wiki/Linear_interpolation" target="_blank" rel="noopener">interpolated</a> between the robot's samples at that instant. Each frame's masked depth is then back-projected, transformed into the robot frame, and merged into point clouds of the top and sides.</p>
                                 <p>Small calibration errors still leave seams between passes. So a second, aligned cloud keeps the top fixed and moves each side pass as one rigid piece, positioned to close the gap at the shared edge slice by slice along the board. Working slice by slice preserves the real shape of a twisted or bowed board.</p>
                             </div>
                             <div class="stepper-nav">
@@ -2784,7 +3031,7 @@
                 <div class="whi">
                     <div class="whi-block">
                         <p class="whi-label is-implied">What</p>
-                        <p class="whi-text">Pick and place builds on the same survey to sort boards. I built it as a prototype to prove the arm could find, grip and move boards on its own. The operator ticks several boards in the survey view, and the robot picks them up one at a time and lays them in a row on the floor, shortest first. I'm now extending it into an automated scanning pipeline on the same robot: the arm will pick boards from a pile, lay each one down on its own so it can be scanned properly, and stack them on a finished pile, so collecting scan data no longer needs an operator.</p>
+                        <p class="whi-text">Pick and place builds on the same survey to sort boards. I built it as a prototype to prove the arm could find, grip and move boards on its own. The operator ticks several boards in the survey view, and the robot picks them up one at a time and lays them in a row on the floor, shortest first. It led to the lift run, which picks boards from a pile, scans them and stacks them, so collecting scan data no longer needs someone to lay each board down.</p>
                     </div>
                     <div class="whi-block">
                         <p class="whi-label is-implied">How</p>
@@ -5400,6 +5647,7 @@
     // article's path, shown in a box when the link is hovered, tabbed onto,
     // or tapped once on a touch screen. A link with no entry is a plain link.
     const WIKI_DEFS = {
+        'Optical_character_recognition': ['Optical character recognition', 'Software that reads text in a picture, here the number written on each board.'],
         'Tactile_sensor': ['Tactile sensor', 'A sensor that measures touch: where something presses on it and how hard. Robots use them to feel what they are holding.'],
         'Velostat': ['Velostat', 'A thin, flexible plastic sheet filled with carbon. Pressing on it lowers its electrical resistance, so measuring the resistance tells you how hard it is pressed.'],
         'Computer_stereo_vision': ['Stereo depth camera', 'A camera with two lenses side by side. It works out how far away each point is from how much the point shifts between the two views, the way a pair of eyes judges depth.'],
