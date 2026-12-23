@@ -19,7 +19,7 @@ Inside `<div id="cat-<id>" class="cat-detail" style="display:none">`, in this or
 1. **Heading.** `.panel-heading` with the full company name (RoBIM Technologies, Toyota Boshoku), and `.panel-sub` with the role exactly as the resume words it and the dates.
 2. **Overview** (`.overview`):
    - `.overview-lead`: a pitch of one to three sentences saying what the user built, readable by someone with no technical background.
-   - `.demo`: the video player, when there are demo videos. One tab per video, the most impressive first, labelled like the project or the video's YouTube title. No caption under the player.
+   - `.demo`: the video player, when there are demo videos. One tab per video, the most impressive first, labelled like the project or the video's YouTube title. With a single video, leave the tablist out (RoBIM is the example). No caption under the player.
    - Background: one `.context-part` (label plus paragraph) about the company or site. Use a `.context-grid` around two of them.
    - `dl.overview-facts`: the setup (robots, camera, controllers and so on) and a "Projects" row of jump links to each project. No "Built with" row: it repeated the projects' own tool lists, so the user dropped it on 2026-11-20.
    - No result tiles or stat cards. The user removed them from RoBIM.
@@ -28,8 +28,8 @@ Inside `<div id="cat-<id>" class="cat-detail" style="display:none">`, in this or
    - Images in an `.img-grid`, when there are any.
    - `.whi` with three blocks. The What and How labels carry `class="whi-label is-implied"`: hidden on screen, since the layout makes them plain, but kept for the print summary. Impact keeps a visible label:
      - **What:** a paragraph.
-     - **How:** a stepper when the work is a real process of four or more steps (Survey Scan, AMR Rack Delivery). Otherwise a paragraph (HMI Development).
-     - **Impact:** outcomes and numbers, when the user has some. Leave the block out when there are none, as on RoBIM.
+     - **How:** a stepper when the work is a real process of four or more steps (Lift Run, AMR Rack Delivery). Otherwise a paragraph (HMI Development).
+     - **Impact:** outcomes and numbers, when the user has some. Leave the block out when there are none, as on RoBIM's Stud Shape.
    - When one piece of work mixes two stories (the AMR robot system and its camera pipeline), split it into two projects, each with its own stepper.
 
 ## Registering a new page
@@ -56,7 +56,7 @@ Ids follow `<project-id>-tab-N` and `<project-id>-step-N`, and only panel 1 star
 
 ## Demo player
 
-Copy the `.demo` block from either page. Tab and panel ids (`demo-tab-<key>`, `demo-<key>`) must be unique across the whole site. Before adding a video, check two things:
+Copy the `.demo` block from Toyota for several videos, or from RoBIM for one. Tab and panel ids (`demo-tab-<key>`, `demo-<key>`) must be unique across the whole site. Before adding a video, check two things:
 - YouTube allows embedding it: `https://www.youtube.com/oembed?url=<link>&format=json` returns 200 with an iframe.
 - Its thumbnail exists: `https://i.ytimg.com/vi/<id>/maxresdefault.jpg`.
 

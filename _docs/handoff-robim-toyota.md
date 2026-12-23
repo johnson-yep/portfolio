@@ -1,6 +1,6 @@
 # Handoff: RoBIM and Toyota pages
 
-Snapshot as of 2026-11-20. The rules for building internship pages are in `_docs/internship-layout.md`; this file is the state of the two pages built so far, and why they look the way they do. Update it when that changes.
+Snapshot as of 2026-12-22. The rules for building internship pages are in `_docs/internship-layout.md`; this file is the state of the two pages built so far, and why they look the way they do. Update it when that changes.
 
 ## Status
 
@@ -17,6 +17,7 @@ Snapshot as of 2026-11-20. The rules for building internship pages are in `_docs
 
   The rules for this are in `_docs/internship-layout.md`.
 - On 2026-12-14 the RoBIM page was rebuilt around the lift run (not pushed yet). The user asked for it to read as the finished product, with Survey Scan and Sort (renamed from Pick and Place) as the two pieces built before it, and for the 100+ planks scanned. The pitch now leads with it, the player opens on the Lift Run video (youtu.be/2DAJhZIoKj8, with a local poster `Images/RoBIM Lift Run Video Poster.jpg` because YouTube had no thumbnail yet), and two projects come before Survey Scan: Lift Run (5 steps, two photos, an Impact block with the Dec 4 run) and Stud Shape (4 steps: bow, crook, twist and wane from 48 slices). Their step visuals are pictures and drawings from the user's Dec 4 2026 HIVE Insight deck and two frames from the lift run video, in `.step-figs` grids instead of SVG diagrams; drawings sit on a white `.img-slot.on-white` so they read in both themes. The quality goal (base plate, blocking, wall cells) moved from Survey Scan to Stud Shape. Calibration fixes from the deck were left out, per the content rules.
+- On 2026-12-22 Survey Scan and Sort were folded into Lift Run (not pushed yet). The user wanted the lift run as the page's only demo, with the survey and the pick and place explained where the run uses them. Lift Run went from 5 steps to 6 (Build the 3D scan is new, and reuses Survey Scan's point cloud diagram), and the page from 23 steps to 10. The Survey Scan video is now only a text link in "Where I started", and the Sort video isn't linked. The new text was checked against what a lift run really does, which differs in places from the old sections, so don't paste their text back in. The differences are in the session's private memory.
 - The pages went live on 2026-10-30, the CAD images on 2026-10-31, the Toyota clips and diagrams on 2026-11-03, and the RoBIM text and site redesign on 2026-11-20. Push only when the user asks, since a push deploys johnsonyep.com.
 - `_config.yml` keeps `CLAUDE.md` off the website.
 
@@ -40,14 +41,12 @@ Search for these:
 ## RoBIM page (`#robim`)
 
 - **Heading:** RoBIM Technologies, "Robotics & Software Engineering Intern", Sep 2026 to present. The title matches the user's resume. Headings use the full company name, and the prose says "RoBIM".
-- **Overview:** the pitch, a player (Lift Run, Survey Scan, Pick and Place), "RoBIM and the HIVE", "Where I started", and the setup list. The result tiles (2.5× faster scans, 0.836 mAP) were removed on purpose; those numbers stay on the resume only. The videos carry their own captions, so the player has none.
+- **Overview:** the pitch, a player with only the Lift Run video and no tabs, "RoBIM and the HIVE", "Where I started", and the setup list. The result tiles (2.5× faster scans, 0.836 mAP) were removed on purpose; those numbers stay on the resume only. The videos carry their own captions, so the player has none.
 - **Projects:**
-  - Lift Run: a 5-step stepper with deck pictures and video frames.
+  - Lift Run: a 6-step stepper with deck pictures, video frames and one diagram (step 4).
   - Stud Shape: a 4-step stepper with deck drawings and the app's shape cards.
-  - Survey Scan: a 9-step stepper.
-  - Pick and Place: a 5-step stepper.
   - Gripper Attachment: three 3:4 images in a row: the CAD model from the outside and the inside, then the photo on the robot. The CAD screenshots were enlarged to 768×1024 so they open at the same size as the photo in the zoom view.
-- **Diagrams:** RoBIM's 14 diagrams were drawn with an earlier generator that wasn't kept. Edit their SVG in place, or redraw one with `_docs/diagram_kit.py`.
+- **Diagrams:** the page has one, in Lift Run step 4, drawn with an earlier generator that wasn't kept. Edit its SVG in place, or redraw it with `_docs/diagram_kit.py`. The other 13 went with Survey Scan and Sort, and are in git before 2026-12-22.
 - **Content rules:** RoBIM has confidentiality rules for what the write-up may say. They're in the session's private memory, not in this public repo. Check them before editing RoBIM text, and ask the user if they aren't available.
 
 ## Toyota page (`#toyota`)
